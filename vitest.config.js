@@ -1,5 +1,4 @@
 import { playwright } from "@vitest/browser-playwright";
-import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -10,11 +9,6 @@ export default defineConfig({
       provider: playwright(),
       instances: [{ browser: "chromium" }],
       headless: true,
-    },
-  },
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
 });
