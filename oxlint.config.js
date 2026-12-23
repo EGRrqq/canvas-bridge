@@ -76,9 +76,9 @@ export default defineConfig({
   },
 
   overrides: [
-    // ---------- core: чистые функции, без мутаций ----------
+    // ---------- graphics: чистые функции движка, без мутаций ----------
     {
-      files: ["src/core/**/*.js"],
+      files: ["src/graphics/**/*.js"],
       rules: {
         "functional/no-let": "error",
         "functional/no-classes": "error",
@@ -88,9 +88,12 @@ export default defineConfig({
           "error",
           {
             patterns: [
-              { group: ["**/ui/**", "@/ui/**"], message: "core не импортирует ui" },
-              { group: ["**/state/**", "@/state/**"], message: "core не импортирует state" },
-              { group: ["**/storage/**", "@/storage/**"], message: "core не импортирует storage" },
+              { group: ["**/ui/**", "@/ui/**"], message: "graphics не импортирует ui" },
+              { group: ["**/state/**", "@/state/**"], message: "graphics не импортирует state" },
+              {
+                group: ["**/storage/**", "@/storage/**"],
+                message: "graphics не импортирует storage",
+              },
             ],
           },
         ],
@@ -127,7 +130,10 @@ export default defineConfig({
           {
             patterns: [
               { group: ["**/ui/**", "@/ui/**"], message: "storage не импортирует ui" },
-              { group: ["**/core/**", "@/core/**"], message: "storage не импортирует core" },
+              {
+                group: ["**/graphics/**", "@/graphics/**"],
+                message: "storage не импортирует graphics",
+              },
               { group: ["**/state/**", "@/state/**"], message: "storage не импортирует state" },
             ],
           },
