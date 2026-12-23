@@ -1,0 +1,12 @@
+{
+  "ci": {
+    "collect": {
+      "settings": {
+        "chromeFlags": "--no-sandbox --disable-gpu --disable-dev-shm-usage --disable-setuid-sandbox"
+      },
+      "assert": {
+        "budgetsFile": "./budget.json"
+      }
+    }
+  }
+}
